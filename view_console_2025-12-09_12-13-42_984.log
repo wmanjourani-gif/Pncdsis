@@ -1,0 +1,23 @@
+> 
+// Simulando um clique no botão de logout
+const logoutButton = document.querySelector('button[aria-label*="logout"], button[aria-label*="Sair"], [role="menuitem"]:has-text("Sair")');
+if (logoutButton) {
+  logoutButton.click();
+} else {
+  console.log('Logout button not found, attempting alternative approach');
+  // Tentando encontrar o botão via texto
+  const buttons = Array.from(document.querySelectorAll('button'));
+  const logout = buttons.find(b => b.textContent.includes('Sair') || b.textContent.includes('logout'));
+  if (logout) {
+    logout.click();
+  } else {
+    console.log('Available buttons:', buttons.map(b => b.textContent).filter(t => t.trim()));
+  }
+}
+
+> 
+const buttons = Array.from(document.querySelectorAll('button'));
+const buttonTexts = buttons.map((b, i) => ({ index: i, text: b.textContent.trim() }));
+console.log('Buttons found:', buttonTexts);
+
+< undefined
